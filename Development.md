@@ -15,7 +15,9 @@ Instalar Node 8 con
 
 Instalar dependencias: `npm i`
 
-Levantar la aplicación: `npm start`
+Instalar dependencias de frontend: `cd client && npm i`
+
+Levantar la aplicación: `npm run dev`
 
 ## Testing
 
