@@ -39,3 +39,7 @@ Luego levantar el server, y probar. Por ejemplo, en este caso se creó un record
 dylan@macOS: ~ $ curl --header "Content-Type: application/json" --request POST --data '{"name":"xyz","email":"xyz"}' http://localhost:5000/user
 dylan@macOS: ~ $ curl http://localhost:5000/user/
 ```
+
+## Correr migraciones en heroku
+
+`heroku run sequelize db:migrate --app taller2-shared-server`
