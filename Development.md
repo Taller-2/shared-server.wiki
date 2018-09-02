@@ -22,3 +22,20 @@ Levantar la aplicación: `npm run dev`
 ## Testing
 
 `npm test`
+
+## Levantar postgreSQL
+
+Instalarlo en la máquina, levantarlo.
+Luego instalar sequelize globalmente, va a dar comandos útiles para manejar la base de datos
+* `sequelize db:create` crea la base de datos 'shared_server_development' acorde a lo especificado en server/config/config.json (necesita un usuario 'root' sin password, que se puede crear entrando a la consola de postgres `psql` e ingresando `CREATE ROLE root WITH LOGIN SUPERUSER;`)
+* `sequelize db:migrate` crea las tablas tal como se especifica en server/migrations
+* `sequelize model:create` crea el modelo y la migración que crea su correspondiente tabla (ej: `sequelize model:create --name Todo --attributes title:string`)
+
+Luego levantar el server, y probar. Por ejemplo, en este caso se creó un record (POST) para luego buscarlo (GET).
+Instalarlo en la máquina, levantarlo ejecutando `mongod` en una terminal.
+Luego levantar el server, y probar. Por ejemplo, en este caso se creó un record (POST) para luego buscarlo (GET).
+
+```bash
+dylan@macOS: ~ $ curl --header "Content-Type: application/json" --request POST --data '{"name":"xyz","email":"xyz"}' http://localhost:5000/user
+dylan@macOS: ~ $ curl http://localhost:5000/user/
+```
