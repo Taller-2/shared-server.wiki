@@ -57,7 +57,7 @@ __monthtrips:__ Es un entero (int) que representa la cantidad viajes en el día.
 __antiquity:__ Representa la antiguedad del cliente en años (int)  
 __email:__ es una cadena de caracteres del email del cliente  (string)  
 __userScore:__ Es el puntaje del usuario dentro de la aplicación  
-__paymentMethod:__ Es el modo de pago del cliente, el cual puede ser por credito, debito, etc (string)  
+__paymentMethod:__ Es el modo de pago del cliente, el cual puede ser por credit, debit, cash (string)  
 __distance:__ es la distancia entre el app server y el cliente  (KM) (float)  
 __latitude:__ es la latitud de la ubicacion del cliente (float)  
 __longitude:__ es la longitud de la ubicacion del cliente (float)  
