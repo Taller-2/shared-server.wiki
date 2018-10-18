@@ -52,7 +52,7 @@ Esto esta basado en el siguiente tutorial pero con ligeros cambios para que pued
 https://taylonr.com/creating-a-nodejs-development-environment-with-docker/
 
 ## Explicacion de que tipo de datos recibe el endpoint shipment-cost
-daytrips: Es un entero (int) que representa la cantidad viajes en el día.  
+__daytrips:__ Es un entero (int) que representa la cantidad viajes en el día.  
 monthtrips: Es un entero (int) que representa la cantidad viajes en el día.  
 antiquity: Representa la antiguedad del cliente en años (int)  
 email: es una cadena de caracteres del email del cliente  
