@@ -50,3 +50,15 @@ que es un script que levanta la imagen con un nombre determinado, luego ejecuta 
 El script dev.sh usa variables de entorno para setear en el archivo docker-compose.yml.
 Esto esta basado en el siguiente tutorial pero con ligeros cambios para que pueda funcionar:
 https://taylonr.com/creating-a-nodejs-development-environment-with-docker/
+
+## Explicacion de que tipo de datos recibe el endpoint shipment-cost
+daytrips: Es un entero (int) que representa la cantidad viajes en el día.
+monthtrips: Es un entero (int) que representa la cantidad viajes en el día.
+antiquity: Representa la antiguedad del cliente en años (int)
+email: es una cadena de caracteres del email del cliente
+userScore: Es el puntaje del usuario dentro de la aplicación
+paymentMethod: Es el modo de pago del cliente, el cual puede ser por credito, debito, etc (string)
+latitud: es la latitud de la ubicacion del cliente (float)
+longitud: es la longitud de la ubicacion del cliente (float)
+tripDate: es la fecha del envio del cliente (string: YYYY/MM/DD)
+tripTime: es el horario al cual se realizara el envio (string: HH:MM)
