@@ -45,9 +45,7 @@ dylan@macOS: ~ $ curl http://localhost:5000/user/
 `heroku run sequelize db:migrate --app taller2-shared-server`
 
 ## Levantar docker
-Para levantar el docker se tiene que correr en la raiz del directorio del repositorio el comando:  
-```sh init.sh```  
-que es un script que levanta la imagen con un nombre determinado, luego ejecuta el docker compose a traves de otro script llamado dev.sh y finalmente crea las tablas y migraciones a traves del script database.sh.  
+Para levantar el docker se tiene que correr en la raiz del directorio del repositorio el comando ```sh init.sh``` que es un script que levanta la imagen con un nombre determinado, luego ejecuta el docker compose a traves de otro script llamado dev.sh y finalmente crea las tablas y migraciones a traves del script database.sh.  
 El script dev.sh usa variables de entorno para setear en el archivo docker-compose.yml.  
 Esto esta basado en el siguiente tutorial pero con ligeros cambios para que pueda funcionar:
 https://taylonr.com/creating-a-nodejs-development-environment-with-docker/
