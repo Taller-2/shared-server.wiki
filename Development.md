@@ -53,12 +53,12 @@ https://taylonr.com/creating-a-nodejs-development-environment-with-docker/
 
 ## Explicacion de que tipo de datos recibe el endpoint shipment-cost
 __daytrips:__ Es un entero (int) que representa la cantidad viajes en el día.  
-monthtrips: Es un entero (int) que representa la cantidad viajes en el día.  
-antiquity: Representa la antiguedad del cliente en años (int)  
-email: es una cadena de caracteres del email del cliente  
-userScore: Es el puntaje del usuario dentro de la aplicación  
-paymentMethod: Es el modo de pago del cliente, el cual puede ser por credito, debito, etc (string)  
-latitud: es la latitud de la ubicacion del cliente (float)  
-longitud: es la longitud de la ubicacion del cliente (float)  
-tripDate: es la fecha del envio del cliente (string: YYYY/MM/DD)  
-tripTime: es el horario al cual se realizara el envio (string: HH:MM)  
+__monthtrips:__ Es un entero (int) que representa la cantidad viajes en el día.  
+__antiquity:__ Representa la antiguedad del cliente en años (int)  
+__email:__ es una cadena de caracteres del email del cliente  
+__userScore:__ Es el puntaje del usuario dentro de la aplicación  
+__paymentMethod:__ Es el modo de pago del cliente, el cual puede ser por credito, debito, etc (string)  
+__latitud:__ es la latitud de la ubicacion del cliente (float)  
+__longitud:__ es la longitud de la ubicacion del cliente (float)  
+__tripDate:__ es la fecha del envio del cliente (string: YYYY/MM/DD)  
+__tripTime:__ es el horario al cual se realizara el envio (string: HH:MM)  
