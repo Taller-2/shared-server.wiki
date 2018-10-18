@@ -59,7 +59,7 @@ __email:__ es una cadena de caracteres del email del cliente
 __userScore:__ Es el puntaje del usuario dentro de la aplicación  
 __paymentMethod:__ Es el modo de pago del cliente, el cual puede ser por credito, debito, etc (string)
 __distance:__ es la distancia entre el app server y el cliente    
-__latitud:__ es la latitud de la ubicacion del cliente (float)  
-__longitud:__ es la longitud de la ubicacion del cliente (float)  
+__latitude:__ es la latitud de la ubicacion del cliente (float)  
+__longitude:__ es la longitud de la ubicacion del cliente (float)  
 __tripDate:__ es la fecha del envio del cliente (string: YYYY/MM/DD)  
 __tripTime:__ es el horario al cual se realizara el envio (string: HH:MM)  
