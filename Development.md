@@ -38,7 +38,13 @@ npm install --save sequelize-cli
 Luego podemos ejecutar los siguientes comandos:  
 * `sequelize db:create` crea la base de datos 'shared_server_development' acorde a lo especificado en server/config/config.json (necesita un usuario 'root' sin password, que se puede crear entrando a la consola de postgres `psql` e ingresando `CREATE ROLE root WITH LOGIN SUPERUSER;`)
 * `sequelize db:migrate` crea las tablas tal como se especifica en server/migrations
-* `sequelize model:create` crea el modelo y la migración que crea su correspondiente tabla (ej: `sequelize model:create --name Todo --attributes title:string`)
+* `sequelize model:create` crea el modelo y la migración que crea su correspondiente tabla (ej: `sequelize model:create --name Todo --attributes title:string`)  
+
+Si hay problema de autenticacion debe ejecutar los siguientes comandos:  
+`````
+psql -c "CREATE USER postgres WITH PASSWORD 'postgres';" -U postgres
+psql -c "CREATE DATABASE development;" -U postgres
+```
 
 Luego levantar el server, y probar. Por ejemplo, en este caso se creó un record (POST) para luego buscarlo (GET).
 Instalarlo en la máquina, levantarlo ejecutando `mongod` en una terminal.
