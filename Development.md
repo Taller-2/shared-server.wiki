@@ -48,10 +48,11 @@ psql -c "CREATE DATABASE development;" -U postgres
 para esos dos comandos te va a pedir un password el cual es: ```postgres```. En caso de rechazarlo deben cambiar el pasword a postgres de la siguiente manera:  
 
 * Agregar esta linea:  
-```# Database administrative login by Unix domain socket
+```
+# Database administrative login by Unix domain socket
 local   all             postgres                                md5
 ```
-en el archivo /etc/postgresql/9.5/main/pg_hba.conf  
+en el archivo ```/etc/postgresql/9.5/main/pg_hba.conf```  
 
 Luego levantar el server, y probar. Por ejemplo, en este caso se creó un record (POST) para luego buscarlo (GET).
 Instalarlo en la máquina, levantarlo ejecutando `mongod` en una terminal.
