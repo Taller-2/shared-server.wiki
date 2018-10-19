@@ -96,6 +96,8 @@ Lo que se hizo fue crear tres contenedores (web, db, migration). Web es el conte
 Si vemos el archivo ```docker-compose.yml``` podremos ver estos tres contenedores. El contenedor migration usa un script llamado ``` wait-for-it.sh ``` que espera a que el contenedor de la base de datos (db) este dispnible. Y ademas vemos que el contenedor web depende de db y migration ya que esto le dice a docker de que antes de hacer algo con el servicio web, necesita que los servicios db y migration esten corriendo.  
 Lo mismo ocurre con el servicio migration que depende  de db.
 
+## Configuracion de travis
+
 ## Explicacion de que tipo de datos recibe el endpoint shipment-cost
 __daytrips:__ Es un entero (int) que representa la cantidad viajes en el día.  
 __monthtrips:__ Es un entero (int) que representa la cantidad viajes en el día.  
