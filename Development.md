@@ -25,7 +25,11 @@ Levantar la aplicación: `npm run dev`
 
 ## Levantar postgreSQL
 
-Instalarlo en la máquina, levantarlo.
+Instalarlo en la máquina, levantarlo. Para eso se usan los siguientes comandos:  
+```
+sudo apt-get update
+sudo apt-get install postgresql postgresql-contrib
+```
 Luego instalar sequelize globalmente, va a dar comandos útiles para manejar la base de datos
 * `sequelize db:create` crea la base de datos 'shared_server_development' acorde a lo especificado en server/config/config.json (necesita un usuario 'root' sin password, que se puede crear entrando a la consola de postgres `psql` e ingresando `CREATE ROLE root WITH LOGIN SUPERUSER;`)
 * `sequelize db:migrate` crea las tablas tal como se especifica en server/migrations
@@ -54,7 +58,7 @@ https://taylonr.com/creating-a-nodejs-development-environment-with-docker/
 
 Lo que se hizo fue crear tres contenedores (web, db, migration). Web es el contenedor principal donde corre la aplicacion, db es el contenedor donde corre la base de datos y migration es un contenedor que crea las tablas y hace la migracion.  
 Si vemos el archivo ```docker-compose.yml``` podremos ver estos tres contenedores. El contenedor migration usa un script llamado ``` wait-for-it.sh ``` que espera a que el contenedor de la base de datos (db) este dispnible. Y ademas vemos que el contenedor web depende de db y migration ya que esto le dice a docker de que antes de hacer algo con el servicio web, necesita que los servicios db y migration esten corriendo.  
-Lo mismo ocurre con el servicion migration que depende  de db.
+Lo mismo ocurre con el servicio migration que depende  de db.
 
 ## Explicacion de que tipo de datos recibe el endpoint shipment-cost
 __daytrips:__ Es un entero (int) que representa la cantidad viajes en el día.  
