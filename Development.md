@@ -41,7 +41,7 @@ Luego podemos ejecutar los siguientes comandos:
 * `sequelize model:create` crea el modelo y la migración que crea su correspondiente tabla (ej: `sequelize model:create --name Todo --attributes title:string`)  
 
 Si hay problema de autenticacion debe ejecutar los siguientes comandos:  
-`````
+```
 psql -c "CREATE USER postgres WITH PASSWORD 'postgres';" -U postgres
 psql -c "CREATE DATABASE development;" -U postgres
 ```
