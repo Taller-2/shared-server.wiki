@@ -124,7 +124,7 @@ username: postgres
 password: postgres
 database: test_travis
 ```
-Y finalmente se ejecuta un script que se llama ```scripts/db/liftDb.js``` el cual hace un drop a la tabla, la crea y hace la migracion. Cuidado! Si la tabla no existia, cuando haga el drop travis fallara, en ese caso el script debe ser modificado contemplando la posibilidad.  
+Y finalmente se ejecuta un script que se llama ```scripts/db/liftDb.js``` el cual hace un drop a la tabla, la crea y hace la migracion. Cuidado! Si la tabla no existia, cuando haga el drop, travis fallara y en ese caso el script debe ser modificado contemplando esa posibilidad.  
 
 Luego se corren las pruebas en script con el comando npm test y despues se corren los coveralls.
 
