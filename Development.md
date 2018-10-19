@@ -30,7 +30,12 @@ Instalarlo en la máquina, levantarlo. Para eso se usan los siguientes comandos:
 sudo apt-get update
 sudo apt-get install postgresql postgresql-contrib
 ```
-Luego instalar sequelize globalmente, va a dar comandos útiles para manejar la base de datos
+Luego instalar sequelize globalmente, va a dar comandos útiles para manejar la base de datos:  
+```
+npm install -g sequelize-cli
+npm install --save sequelize-cli
+```  
+Luego podemos ejecutar los siguientes comandos:  
 * `sequelize db:create` crea la base de datos 'shared_server_development' acorde a lo especificado en server/config/config.json (necesita un usuario 'root' sin password, que se puede crear entrando a la consola de postgres `psql` e ingresando `CREATE ROLE root WITH LOGIN SUPERUSER;`)
 * `sequelize db:migrate` crea las tablas tal como se especifica en server/migrations
 * `sequelize model:create` crea el modelo y la migración que crea su correspondiente tabla (ej: `sequelize model:create --name Todo --attributes title:string`)
