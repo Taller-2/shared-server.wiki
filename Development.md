@@ -126,7 +126,7 @@ database: test_travis
 ```
 Y finalmente se ejecuta un script que se llama ```scripts/db/liftDb.js``` el cual hace un drop a la tabla, la crea y hace la migracion. Cuidado! Si la tabla no existia, cuando haga el drop, travis fallara y en ese caso el script debe ser modificado contemplando esa posibilidad.  
 
-Luego se corren las pruebas en script con el comando npm test y despues se corren los coveralls.
+Luego se corren las pruebas en script con el comando ```npm test``` y despues en el after_success se corren los coveralls: ```npm run coverage```. Luego esta la configuracion del deploy de heroku.
 
 ## Explicacion de que tipo de datos recibe el endpoint shipment-cost
 __daytrips:__ Es un entero (int) que representa la cantidad viajes en el día.  
