@@ -98,6 +98,36 @@ Lo mismo ocurre con el servicio migration que depende  de db.
 
 ## Configuracion de travis
 
+La configuracion de travis consta principalmente del archivo .travis.yml (archivo oculto). Este guarda dos variables de entorno:
+```
+NODE_ENV=test_travis 
+DATABASE_URL="postgres://postgres:postgres@127.0.0.1:5432/test_travis"
+```
+Estas nos dicen sobre que base de datos se va a trabajar (test_travis) y ademas pasamos la url donde se especifica el puerto de la base de datos (5432), la direccion ip (127.0.0.1) el usuario y contraseña de la misma (postgres:postgres), el tipo de base de datos (postgres://). Su formato es el siguiente: 
+
+```
+'postgres://user:pass@example.com:5432/dbname'
+```
+Luego tenemos una seccion llamada before_script donde se ejecutan comandos para incializar la base de datos:  
+```
+before_script:
+- psql -c "CREATE DATABASE test_travis;" -U postgres
+- mkdir config && cp database.travis.yml config/database.yml
+- node scripts/db/liftDb.js
+```
+Vemos que se crea la tabla de test_tarvis, se crea una carpeta config con datos de otro archivo que possee informacion sobre la base de datos como se ve a continuacion:  
+
+```
+postgresql: &postgresql
+adapter: postgres
+username: postgres
+password: postgres
+database: test_travis
+```
+Y finalmente se ejecuta un script que se llama ```scripts/db/liftDb.js``` el cual hace un drop a la tabla, la crea y hace la migracion. Cuidado! Si la tabla no existia, cuando haga el drop travis fallara, en ese caso el script debe ser modificado contemplando la posibilidad.  
+
+Luego se corren las pruebas en script con el comando npm test y despues se corren los coveralls.
+
 ## Explicacion de que tipo de datos recibe el endpoint shipment-cost
 __daytrips:__ Es un entero (int) que representa la cantidad viajes en el día.  
 __monthtrips:__ Es un entero (int) que representa la cantidad viajes en el día.  
