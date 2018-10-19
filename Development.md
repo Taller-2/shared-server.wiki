@@ -49,7 +49,9 @@ Para levantar el docker se tiene que correr en la raiz del directorio del reposi
 Para ejecutar de ahora en mas el docker se debe ejecutar solo el comando ``` sh dev.sh ```.  
 El script dev.sh usa variables de entorno para setear en el archivo docker-compose.yml.  
 Esto esta basado en el siguiente tutorial pero con ligeros cambios para que pueda funcionar:
-https://taylonr.com/creating-a-nodejs-development-environment-with-docker/
+https://taylonr.com/creating-a-nodejs-development-environment-with-docker/  
+Lo que se hizo fue crear tres contenedores (web, db, migration). Web es el contenedor principal donde corre la aplicacion, db es el contenedor donde corre la base de datos y migration es un contenedor que crea las tablas y hace la migracion.  
+Si vemos el archivo > docker-compose.yml
 
 ## Explicacion de que tipo de datos recibe el endpoint shipment-cost
 __daytrips:__ Es un entero (int) que representa la cantidad viajes en el día.  
