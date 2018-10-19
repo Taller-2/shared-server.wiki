@@ -17,6 +17,8 @@ Instalar dependencias: `npm i`
 
 Instalar dependencias de frontend: `cd client && npm i`
 
+Tambien, para resumir la instalacion de las dependencias del cliente y servidor se puede correr un script que ya tiene escrito estos comandos:  ```sh update.sh```
+
 Levantar la aplicación: `npm run dev`
 
 ## Testing
