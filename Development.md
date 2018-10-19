@@ -45,11 +45,13 @@ dylan@macOS: ~ $ curl http://localhost:5000/user/
 `heroku run sequelize db:migrate --app taller2-shared-server`
 
 ## Levantar docker
-Para levantar el docker se tiene que correr en la raiz del directorio del repositorio el comando ```sh init.sh``` que es un script que levanta la imagen con un nombre determinado, luego ejecuta el docker compose a traves de otro script llamado dev.sh y finalmente crea las tablas y migraciones a traves del script database.sh.  
+Para levantar el docker se tiene que correr en la raiz del directorio del repositorio el comando ```sh init.sh``` que es un script que levanta la imagen con un nombre determinado, luego ejecuta el docker compose a traves de otro script llamado ```dev.sh``` y finalmente crea las tablas y migraciones a traves del script ```database.sh```.  
+
 Para ejecutar de ahora en mas el docker se debe ejecutar solo el comando ``` sh dev.sh ```.    
-El script dev.sh usa variables de entorno para setear en el archivo docker-compose.yml.  
+
 Esto esta basado en el siguiente tutorial pero con ligeros cambios para que pueda funcionar:
 https://taylonr.com/creating-a-nodejs-development-environment-with-docker/  
+
 Lo que se hizo fue crear tres contenedores (web, db, migration). Web es el contenedor principal donde corre la aplicacion, db es el contenedor donde corre la base de datos y migration es un contenedor que crea las tablas y hace la migracion.  
 Si vemos el archivo ```docker-compose.yml``` podremos ver estos tres contenedores. El contenedor migration usa un script llamado ``` wait-for-it.sh ``` que espera a que el contenedor de la base de datos (db) este dispnible. Y ademas vemos que el contenedor web depende de db y migration ya que esto le dice a docker de que antes de hacer algo con el servicio web, necesita que los servicios db y migration esten corriendo.  
 Lo mismo ocurre con el servicion migration que depende  de db.
