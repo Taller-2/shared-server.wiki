@@ -67,6 +67,8 @@ https://askubuntu.com/questions/413585/postgres-password-authentication-fails
 https://stackoverflow.com/questions/7695962/postgresql-password-authentication-failed-for-user-postgres
 ```
 
+esta explicacion viene porque la idea es tener un ROLE en postgres con nombre de usuario postgres y contraseña postgres  
+
 Luego levantar el server, y probar. Por ejemplo, en este caso se creó un record (POST) para luego buscarlo (GET).
 Instalarlo en la máquina, levantarlo ejecutando `mongod` en una terminal.
 Luego levantar el server, y probar. Por ejemplo, en este caso se creó un record (POST) para luego buscarlo (GET).
