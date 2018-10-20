@@ -27,10 +27,12 @@ Levantar la aplicación: `npm run dev`
 
 ## Levantar postgreSQL
 
-Instalarlo en la máquina, levantarlo. Para eso se usan los siguientes comandos:  
+Si se levanta la aplicación via docker, el contenedor db se encarga de esto. Si se quisiera instalar en el host, se hace mediante los siguientes comandos:  
 ```
 sudo apt-get update
 sudo apt-get install postgresql postgresql-contrib
+pg_ctl -D /usr/local/var/postgres start
+pg_ctl -D /usr/local/var/postgres stop
 ```
 Luego instalar sequelize globalmente, va a dar comandos útiles para manejar la base de datos:  
 ```
