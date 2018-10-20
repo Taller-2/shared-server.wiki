@@ -84,6 +84,8 @@ dylan@macOS: ~ $ curl http://localhost:5000/user/
 
 `heroku run sequelize db:migrate --app taller2-shared-server`
 
+(Esto es algo que travis realiza en cada push a master, pero por algún motivo se puede necesitar hacer manualmente)
+
 ## Levantar docker
 Para levantar el docker se tiene que correr en la raiz del directorio del repositorio el comando ```sh init.sh``` que es un script que levanta la imagen con un nombre determinado, luego ejecuta el docker compose a traves de otro script llamado ```dev.sh``` y finalmente crea las tablas y migraciones a traves del script ```database.sh```.  
 
