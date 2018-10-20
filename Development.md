@@ -76,8 +76,8 @@ Instalarlo en la máquina, levantarlo ejecutando `mongod` en una terminal.
 Luego levantar el server, y probar. Por ejemplo, en este caso se creó un record (POST) para luego buscarlo (GET).
 
 ```bash
-dylan@macOS: ~ $ curl --header "Content-Type: application/json" --request POST --data '{"name":"xyz","email":"xyz"}' http://localhost:5000/user
-dylan@macOS: ~ $ curl http://localhost:5000/user/
+user@machine: ~ $ curl --header "Content-Type: application/json" --request POST --data '{"attr1":"value1","attr2":"value2"}' http://localhost:5000/a-model/
+user@machine: ~ $ curl http://localhost:5000/a-model/
 ```
 
 ## Correr migraciones en heroku
@@ -87,20 +87,20 @@ dylan@macOS: ~ $ curl http://localhost:5000/user/
 (Esto es algo que travis realiza en cada push a master, pero por algún motivo se puede necesitar hacer manualmente)
 
 ## Levantar docker
-Para levantar el docker se tiene que correr en la raiz del directorio del repositorio el comando ```sh init.sh``` que es un script que levanta la imagen con un nombre determinado, luego ejecuta el docker compose a traves de otro script llamado ```dev.sh``` y finalmente crea las tablas y migraciones a traves del script ```database.sh```.  
+Para levantar docker se tiene que correr en la raiz del directorio del repositorio el comando ```sh init.sh``` que es un script que levanta la imagen con un nombre determinado, luego ejecuta docker compose a traves de otro script llamado ```dev.sh``` y finalmente crea las tablas y migraciones a traves del script ```database.sh```.  
 
-Para ejecutar de ahora en mas el docker se debe ejecutar solo el comando ``` sh dev.sh ```.    
+Para ejecutar de ahora en mas docker se debe ejecutar solo el comando ``` sh dev.sh ```.    
 
-Esto esta basado en el siguiente tutorial pero con ligeros cambios para que pueda funcionar:
+Esto esta basado en el siguiente tutorial, con ligeras modificaciones:
 https://taylonr.com/creating-a-nodejs-development-environment-with-docker/  
 
 Lo que se hizo fue crear tres contenedores (web, db, migration). Web es el contenedor principal donde corre la aplicacion, db es el contenedor donde corre la base de datos y migration es un contenedor que crea las tablas y hace la migracion.  
-Si vemos el archivo ```docker-compose.yml``` podremos ver estos tres contenedores. El contenedor migration usa un script llamado ``` wait-for-it.sh ``` que espera a que el contenedor de la base de datos (db) este dispnible. Y ademas vemos que el contenedor web depende de db y migration ya que esto le dice a docker de que antes de hacer algo con el servicio web, necesita que los servicios db y migration esten corriendo.  
+Si vemos el archivo ```docker-compose.yml``` podremos ver estos tres contenedores. El contenedor migration usa un script llamado ``` wait-for-it.sh ``` que espera a que el contenedor de la base de datos (db) este disponible. Y ademas vemos que el contenedor web depende de db y migration ya que esto le dice a docker de que antes de hacer algo con el servicio web, necesita que los servicios db y migration esten corriendo.  
 Lo mismo ocurre con el servicio migration que depende  de db.
 
 ## Configuracion de travis
 
-La configuracion de travis consta principalmente del archivo .travis.yml (archivo oculto). Este guarda dos variables de entorno:
+La configuracion de travis consta principalmente del archivo .travis.yml. Este guarda dos variables de entorno:
 ```
 NODE_ENV=test_travis 
 DATABASE_URL="postgres://postgres:postgres@127.0.0.1:5432/test_travis"
@@ -117,7 +117,7 @@ before_script:
 - mkdir config && cp database.travis.yml config/database.yml
 - node scripts/db/liftDb.js
 ```
-Vemos que se crea la tabla de test_tarvis, se crea una carpeta config con datos de otro archivo que possee informacion sobre la base de datos como se ve a continuacion:  
+Vemos que se crea la tabla de test_travis, se crea una carpeta config con datos de otro archivo que possee informacion sobre la base de datos como se ve a continuacion:  
 
 ```
 postgresql: &postgresql
