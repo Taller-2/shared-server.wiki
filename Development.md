@@ -133,8 +133,6 @@ Y finalmente se ejecuta un script que se llama ```scripts/db/liftDb.js``` el cua
 Luego se corren las pruebas en script con el comando ```npm test``` y despues en el after_success se corren los coveralls: ```npm run coverage```. Luego esta la configuracion del deploy de heroku.
 
 ## Explicacion de que tipo de datos recibe el endpoint shipment-cost
-__daytrips:__ Es un entero (int) que representa la cantidad viajes en el día.  
-__monthtrips:__ Es un entero (int) que representa la cantidad viajes en el día.  
 __antiquity:__ Representa la antiguedad del cliente en años (int)  
 __email:__ es una cadena de caracteres del email del cliente  (string)  
 __userScore:__ Es el puntaje del usuario dentro de la aplicación  
